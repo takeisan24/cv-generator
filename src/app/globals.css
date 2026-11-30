@@ -99,4 +99,8 @@ body {
   .cv-avoid-break {
     break-inside: avoid;
   }
+  /* Tiêu đề không bị bỏ lại một mình cuối trang: dính với phần nội dung sau nó */
+  .cv-keep-with-next {
+    break-after: avoid;
+  }
 }

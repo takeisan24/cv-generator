@@ -22,13 +22,16 @@ export const metadata: Metadata = {
 function Section({
   title,
   children,
+  splittable = false,
 }: {
   title: string;
   children: React.ReactNode;
+  /** Cho phép ngắt trang bên trong mục (mục dài như Kinh nghiệm, Dự án). */
+  splittable?: boolean;
 }) {
   return (
-    <section className="cv-avoid-break">
-      <h2 className="mb-2 border-b border-pink-200 pb-1 text-xs font-bold uppercase tracking-wider text-pink-600">
+    <section className={splittable ? undefined : "cv-avoid-break"}>
+      <h2 className="cv-keep-with-next mb-2 border-b border-pink-200 pb-1 text-xs font-bold uppercase tracking-wider text-pink-600">
         {title}
       </h2>
       {children}
@@ -131,24 +134,26 @@ export default async function CvDesignPage() {
                 </p>
               </Section>
 
-              <Section title="Kinh nghiệm">
+              <Section title="Kinh nghiệm" splittable>
                 <div className="space-y-4">
                   {experiences.map((exp) => (
-                    <div key={exp.org} className="cv-avoid-break">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <p className="text-sm font-bold text-neutral-900">
-                          {exp.role}
-                        </p>
-                        <p className="shrink-0 text-xs text-neutral-500">
-                          {exp.period}
+                    <div key={exp.org}>
+                      <div className="cv-keep-with-next cv-avoid-break">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <p className="text-sm font-bold text-neutral-900">
+                            {exp.role}
+                          </p>
+                          <p className="shrink-0 text-xs text-neutral-500">
+                            {exp.period}
+                          </p>
+                        </div>
+                        <p className="text-sm font-medium italic text-pink-600">
+                          {exp.org}
                         </p>
                       </div>
-                      <p className="text-sm font-medium italic text-pink-600">
-                        {exp.org}
-                      </p>
                       <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-neutral-700">
                         {exp.bullets.map((b) => (
-                          <li key={b}>{b}</li>
+                          <li key={b} className="cv-avoid-break">{b}</li>
                         ))}
                       </ul>
                     </div>
@@ -156,7 +161,7 @@ export default async function CvDesignPage() {
                 </div>
               </Section>
 
-              <Section title="Dự án nổi bật">
+              <Section title="Dự án nổi bật" splittable>
                 <div className="space-y-3">
                   {projects.filter((p) => p.cv !== false).map((p) => (
                     <div key={p.slug} className="cv-avoid-break">
